@@ -1,0 +1,245 @@
+<ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="account-toolbar">
+    <ion-title class="account-title"> <ion-icon name="settings"></ion-icon> R&eacute;glages</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="account-content">
+
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="profile-avatar">
+      <ion-icon name="person-circle"></ion-icon>
+    </div>
+    <div class="profile-info">
+      <h2>Bienvenue <span *ngIf="user!==null">{{user?.Nom|uppercase}} {{user?.Prenom}}</span></h2>
+      <p>Gérez votre profil et vos paramètres</p>
+    </div>
+  </div>
+
+  <!-- Section: Profil -->
+  <div class="settings-section">
+    <h3 class="section-title">
+      <ion-icon name="person"></ion-icon>
+      Profil
+    </h3>
+    <div class="settings-group">
+      <button class="setting-item" (click)="onNavigate()">
+        <div class="item-content">
+          <ion-icon name="document-text"></ion-icon>
+          <div class="item-text">
+            <h4>Informations supplémentaires</h4>
+            <p>Complétez votre profil</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <button class="setting-item" (click)="setBio()">
+        <div class="item-content">
+          <ion-icon name="pencil"></ion-icon>
+          <div class="item-text">
+            <h4>Ajouter une bio</h4>
+            <p *ngIf="user!=null && user.Bio">{{user.Bio}}</p>
+            <p *ngIf="user==null || !user.Bio">Présentez-vous</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <button class="setting-item" (click)="setLocalisation()">
+        <div class="item-content">
+          <ion-icon name="map"></ion-icon>
+          <div class="item-text">
+            <h4>Modifier votre adresse</h4>
+            <p>Mettez à jour votre localisation</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Section: Abonnement -->
+  <div class="settings-section">
+    <h3 class="section-title">
+      <ion-icon name="star"></ion-icon>
+      Abonnement
+    </h3>
+    <div class="settings-group">
+      <button class="setting-item premium" (click)="onNavigate()">
+        <div class="item-content">
+          <ion-icon name="star"></ion-icon>
+          <div class="item-text">
+            <h4>Compte Premium</h4>
+            <p>Débloquez des fonctionnalités</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <button class="setting-item" (click)="setTypeCompte($event)">
+        <div class="item-content">
+          <ion-icon name="swap-horizontal"></ion-icon>
+          <div class="item-text">
+            <h4>Modifier type compte</h4>
+            <p *ngIf="user!=null && user.TypeCompte">{{user.TypeCompte==="PAS" ?
+              "Passager":user.TypeCompte==="CHI"?"Chauffeur":"Entreprise" }}</p>
+            <p *ngIf="user==null || !user.TypeCompte">Changez votre type de compte</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Section: Contact -->
+  <div class="settings-section">
+    <h3 class="section-title">
+      <ion-icon name="call"></ion-icon>
+      Coordonnées
+    </h3>
+    <div class="settings-group">
+      <button class="setting-item" (click)="setTelephone()">
+        <div class="item-content">
+          <ion-icon name="call"></ion-icon>
+          <div class="item-text">
+            <h4>Ajouter un téléphone</h4>
+            <p *ngIf="user!=null && user.Telephone">{{user.Telephone}}</p>
+            <p *ngIf="user==null || !user.Telephone">Ajoutez ou modifiez votre numéro</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <button class="setting-item" (click)="setEmail()">
+        <div class="item-content">
+          <ion-icon name="mail"></ion-icon>
+          <div class="item-text">
+            <h4>Adresse email</h4>
+            <p *ngIf="user!=null && user.Email">{{user.Email}}</p>
+            <p *ngIf="user==null || !user.Email">Modifiez votre email</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Section: Voiture -->
+  <div class="settings-section">
+    <h3 class="section-title">
+      <ion-icon name="car"></ion-icon>
+      Voiture
+    </h3>
+    <div class="settings-group">
+      <button class="setting-item" (click)="onNavigate()">
+        <div class="item-content">
+          <ion-icon name="bicycle"></ion-icon>
+          <div class="item-text">
+            <h4>Num&eacute;ro Plaque</h4>
+            <p>Ajoutez ou modifiez vos Plaque</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <button class="setting-item" (click)="onNavigate()">
+        <div class="item-content">
+          <ion-icon name="color-fill"></ion-icon>
+          <div class="item-text">
+            <h4>Couleur de voiture</h4>
+            <p>Modifiez les couleurs</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <!-- <ion-button expand="block" (click)="setOpen(true)">Open</ion-button>
+ -->
+      <button class="setting-item" (click)="setOpenMapModal(true)">
+        <div class="item-content">
+          <ion-icon name="walk"></ion-icon>
+          <div class="item-text">
+            <h4 *ngIf="user!=null && user.TypeCompte =='CHI'">Zone de travail</h4>
+            <h4 *ngIf="user!=null && user.TypeCompte !='CHI'">Adresse de depart</h4>
+            <p *ngIf="user!=null && user.TypeCompte =='CHI' && user.ZoneDeTravail">{{user.ZoneDeTravail}}</p>
+            <p *ngIf="user!=null && user.TypeCompte =='CHI' && !user.ZoneDeTravail">Modifiez zone de travail</p>
+            <p *ngIf="user!=null && user.TypeCompte !='CHI' && user.ZoneDeTravail">Adresse de depart</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- Section: Sécurité -->
+  <div class="settings-section">
+    <h3 class="section-title">
+      <ion-icon name="lock"></ion-icon>
+      Sécurité
+    </h3>
+    <div class="settings-group">
+      <button class="setting-item" (click)="onNavigate()">
+        <div class="item-content">
+          <ion-icon name="key"></ion-icon>
+          <div class="item-text">
+            <h4>Modifier mot de passe</h4>
+            <p>Changez votre mot de passe</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Section: Danger -->
+  <div class="settings-section">
+    <div class="settings-group">
+      <button class="setting-item logout" (click)="onLogout()">
+        <div class="item-content">
+          <ion-icon name="log-out"></ion-icon>
+          <div class="item-text">
+            <h4>Déconnexion</h4>
+            <p>Déconnecter sur Yao</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+
+      <button class="setting-item delete" (click)="onDeleteAccount()">
+        <div class="item-content">
+          <ion-icon name="trash"></ion-icon>
+          <div class="item-text">
+            <h4>Supprimer compte</h4>
+            <p>Suppréssion permanente</p>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </button>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="isModalOpen" >
+    <ng-template>
+      <ion-header color="dark">
+        <ion-toolbar>
+          <ion-title>Votre nouvelle position</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="setOpenMapModal(false)">Fermer</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <div>
+        <app-iteration-maps [destination]="[latitude,longitude]"  [clickable]="true"
+        [showSearch]="true" (positionSelected)="GetPositionSelected($event)"></app-iteration-maps>
+
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <div class="footer-spacing"></div>
+</ion-content>

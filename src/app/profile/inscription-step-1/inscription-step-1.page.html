@@ -1,0 +1,68 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inscription"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Etape II</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <form>
+    <ion-list>
+      <ion-item class="ion-no-border">
+        <ion-input labelPlacement="floating" value="" name="Profession">
+          <div slot="label">Prof&eacute;ssion <ion-text color="danger"></ion-text></div>
+        </ion-input>
+      </ion-item>
+      <ion-item>
+
+        <ion-select formControlName="TypePermisId" labelPlacement="stacked" interface="popover">
+          <div slot="label" class="mb-4">Type Permis <ion-text color="danger"></ion-text></div>
+          <ion-select-option *ngFor="let item of typePermis" [value]="item.TypePermisId">
+            {{ item.Description }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="ion-no-border">
+        <ion-input labelPlacement="floating" value="" name="TypeVehicule" type="text">
+          <div slot="label">Type V&eacute;hicule <ion-text color="danger"></ion-text></div>
+        </ion-input>
+      </ion-item>
+
+
+      <ion-item class="ion-no-border">
+        <ion-input labelPlacement="floating" value="" name="marque" type="tel">
+          <div slot="label">Marque <ion-text color="danger"></ion-text></div>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="ion-no-border">
+        <ion-input labelPlacement="floating" value="" name="noPlaque" type="text">
+          <div slot="label">No Plaque <ion-text color="danger"></ion-text></div>
+        </ion-input>
+      </ion-item>
+
+
+      <ion-item class="ion-no-border">
+        <ion-label position="floating">No Police Assurance</ion-label>
+        <ion-input type="text" name="PoliceAssurance" required></ion-input>
+      </ion-item>
+
+      <ion-item class="ion-no-border">
+        <ion-label position="floating">Personne Responsable</ion-label>
+        <ion-input type="tel" name="PersonneResponsable"></ion-input>
+      </ion-item>
+
+
+    </ion-list>
+    <ion-button expand="full" [routerLink]="['/inscription-step-2']" color="dark" shape="round"
+      type="submit">Suivant</ion-button>
+    <div>
+      <p class="padding">
+        En cliquant, j'accepte les termes et conditions de Yalo!
+      </p>
+    </div>
+  </form>
+</ion-content>

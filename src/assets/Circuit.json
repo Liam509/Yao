@@ -1,0 +1,6 @@
+[
+  { "CircuitId": 1, "Description": "Court Circuit", "CodeLocalite": "0001" },
+  { "CircuitId": 2, "Description": "Moyen Circuit", "CodeLocalite": "0002" },
+  { "CircuitId": 3, "Description": "Long Circuit", "CodeLocalite": "0003" },
+  { "CircuitId": 4, "Description": "Tous les circuits", "CodeLocalite": "0004" }
+]

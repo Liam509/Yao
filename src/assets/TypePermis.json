@@ -1,0 +1,22 @@
+[
+  {
+    "TypePermisId" :1,
+    "Description":"A"
+  },
+   {
+    "TypePermisId" :2,
+    "Description":"B"
+  },
+   {
+    "TypePermisId" :3,
+    "Description":"C"
+  },
+   {
+    "TypePermisId" :4,
+    "Description":"D"
+  },
+   {
+    "TypePermisId" :5,
+    "Description":"E"
+  }
+]

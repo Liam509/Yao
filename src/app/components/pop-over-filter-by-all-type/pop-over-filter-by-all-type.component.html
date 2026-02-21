@@ -1,0 +1,11 @@
+<ion-content>
+  <ion-list lines="none">
+    <ion-item *ngFor="let item of filters" >
+      <ion-checkbox slot="start" [(ngModel)]="item.selected"></ion-checkbox>
+      <ion-icon [name]="item.icon" slot="start"></ion-icon>
+      <ion-label>{{ item.label }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-button shape="default" size="default" expand="block" (click)="applyFilters()" color="dark">Appliquer</ion-button>
+</ion-content>

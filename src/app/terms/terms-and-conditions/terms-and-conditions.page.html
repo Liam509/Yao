@@ -1,0 +1,345 @@
+<!-- terms-and-conditions.page.html -->
+
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inscription"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Termes et Conditions</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="terms-container">
+
+    <!-- Header -->
+    <div class="terms-header">
+      <h1>Termes et Conditions d'Utilisation</h1>
+      <h2>Yao!</h2>
+      <p class="last-updated">Dernière mise à jour : {{ currentDate }}</p>
+    </div>
+
+    <!-- Section 1 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>1. Acceptation des Conditions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>En accédant et en utilisant l'application Yao! (ci-après "l'Application"),
+          vous acceptez d'être lié par les présentes conditions générales d'utilisation.
+          </p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 2 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>2. Description du Service</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Yao! est une plateforme mobile permettant aux utilisateurs de connecter,
+           partager et échanger. L'Application met en relation des utilisateurs,
+            entreprises et autres entités dans le but de faciliter les transactions
+            commerciales.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 3 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>3. Inscription et Compte Utilisateur</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h3>3.1 Éligibilité</h3>
+        <ul>
+          <li>Vous devez avoir au moins 18 ans pour créer un compte</li>
+          <li>Vous devez fournir des informations exactes et complètes
+            lors de l'inscription</li>
+          <li>Vous êtes responsable de la confidentialité de votre mot de passe</li>
+        </ul>
+
+        <h3>3.2 Types de Comptes</h3>
+        <p>L'Application propose différents types de comptes (Particulier, Entreprise, Chauffeur, etc.). Vous êtes responsable de choisir le type de compte approprié à votre situation.</p>
+
+        <h3>3.3 Sécurité du Compte</h3>
+        <ul>
+          <li>Vous êtes seul responsable de toute activité effectuée via votre compte</li>
+          <li>Vous devez nous informer immédiatement de toute utilisation non autorisée</li>
+          <li>Nous ne sommes pas responsables des pertes résultant d'un accès non autorisé à votre compte</li>
+        </ul>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 4 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>4. Utilisation Acceptable</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h3>4.1 Vous acceptez de NE PAS :</h3>
+        <ul>
+          <li>Utiliser l'Application à des fins illégales ou non autorisées</li>
+          <li>Violer les lois locales, nationales ou internationales</li>
+          <li>Usurper l'identité d'une autre personne ou entité</li>
+          <li>Harceler, menacer ou intimider d'autres utilisateurs</li>
+          <li>Publier du contenu offensant, diffamatoire ou inapproprié</li>
+          <li>Tenter de contourner les mesures de sécurité de l'Application</li>
+          <li>Utiliser des robots, scripts ou autres moyens automatisés sans autorisation</li>
+          <li>Collecter des informations sur d'autres utilisateurs sans leur consentement</li>
+        </ul>
+
+        <h3>4.2 Contenu Utilisateur</h3>
+        <ul>
+          <li>Vous conservez tous les droits sur le contenu que vous publiez</li>
+          <li>Vous accordez à Yao! une licence non exclusive pour utiliser, afficher et distribuer votre contenu</li>
+          <li>Vous garantissez que votre contenu ne viole aucun droit de propriété intellectuelle</li>
+        </ul>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 5 - Important -->
+    <ion-card color="warning">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="warning-outline"></ion-icon>
+          5. Clauses de Non-Responsabilité
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-note color="danger">
+          <strong>IMPORTANT :</strong> Cette section définit les limites de notre responsabilité. Veuillez la lire attentivement.
+        </ion-note>
+
+        <h3>5.1 Disponibilité du Service</h3>
+        <ul>
+          <li>L'Application est fournie "EN L'ÉTAT" et "SELON DISPONIBILITÉ"</li>
+          <li>Nous ne garantissons pas que l'Application sera toujours disponible, sans interruption ou sans erreur</li>
+          <li>Nous nous réservons le droit de modifier, suspendre ou interrompre l'Application à tout moment sans préavis</li>
+        </ul>
+
+        <h3>5.2 Exactitude des Informations</h3>
+        <ul>
+          <li>Nous ne garantissons pas l'exactitude, la fiabilité ou l'exhaustivité des informations fournies par les utilisateurs</li>
+          <li>Les utilisateurs sont responsables de vérifier toutes les informations avant de prendre des décisions</li>
+          <li>Nous ne sommes pas responsables des erreurs, omissions ou inexactitudes dans le contenu</li>
+        </ul>
+
+        <h3>5.3 Transactions entre Utilisateurs</h3>
+        <ion-list lines="none" class="highlight-list">
+          <ion-item>
+            <ion-icon name="alert-circle" slot="start" color="warning"></ion-icon>
+            <ion-label class="ion-text-wrap">Yao! agit uniquement comme intermédiaire
+               entre les utilisateurs</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="alert-circle" slot="start" color="warning"></ion-icon>
+            <ion-label class="ion-text-wrap">Nous ne sommes pas partie aux transactions
+              effectuées entre utilisateurs</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="alert-circle" slot="start" color="warning"></ion-icon>
+            <ion-label class="ion-text-wrap">Nous ne sommes pas responsables de la qualité, de la sécurité ou de la légalité des produits/services échangés</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="alert-circle" slot="start" color="warning"></ion-icon>
+            <ion-label class="ion-text-wrap">Toute transaction est effectuée aux risques
+              et périls des utilisateurs</ion-label>
+          </ion-item>
+        </ion-list>
+
+        <h3>5.4 Pertes et Dommages</h3>
+        <p><strong>Yao! NE PEUT ÊTRE TENU RESPONSABLE de :</strong></p>
+        <ul>
+          <li>Pertes financières directes ou indirectes</li>
+          <li>Perte de données ou d'informations</li>
+          <li>Perte d'opportunités commerciales</li>
+          <li>Dommages matériels ou corporels</li>
+          <li>Préjudice moral ou atteinte à la réputation</li>
+          <li>Virus, logiciels malveillants ou autres codes nuisibles</li>
+          <li>Actions ou omissions d'autres utilisateurs</li>
+          <li>Interruptions de service ou pannes techniques</li>
+        </ul>
+
+        <h3>5.5 Limitation de Responsabilité</h3>
+        <ion-note color="primary">
+          <strong>IMPORTANT :</strong> Dans toute la mesure permise par la loi applicable, Yao! décline toute responsabilité pour les dommages indirects, accessoires, spéciaux, consécutifs ou punitifs, quelle qu'en soit la cause. Vous acceptez d'utiliser l'Application à vos propres risques.
+        </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 6 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>6. Propriété Intellectuelle</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h3>6.1 Droits de Yao!</h3>
+        <ul>
+          <li>Tous les droits sur l'Application, son design, ses fonctionnalités et son contenu appartiennent à Yao!</li>
+          <li>Vous ne pouvez pas copier, modifier, distribuer ou créer des œuvres dérivées sans autorisation</li>
+        </ul>
+
+        <h3>6.2 Marques</h3>
+        <p>Le nom "Yao!" et tous les logos associés sont des marques déposées et ne peuvent être utilisés sans autorisation écrite préalable.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 7 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>7. Protection des Données Personnelles</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h3>7.1 Collecte de Données</h3>
+        <p>Nous collectons et traitons vos données personnelles conformément à notre Politique de Confidentialité, qui fait partie intégrante de ces Conditions.</p>
+
+        <h3>7.2 Sécurité</h3>
+        <p>Nous mettons en œuvre des mesures de sécurité raisonnables pour protéger vos données, mais nous ne pouvons garantir une sécurité absolue.</p>
+
+        <h3>7.3 Vos Droits</h3>
+        <p>Vous avez le droit d'accéder, de rectifier et de supprimer vos données personnelles conformément aux lois applicables.</p>
+
+        <h3>7.4 Divulgation aux Autorités</h3>
+        <p>Yao s'engage à protéger la confidentialité de vos informations personnelles. Cependant, nous nous réservons le droit de divulguer vos données aux autorités compétentes dans les cas suivants :</p>
+        <ul>
+          <li>Sur demande légale, assignation ou ordonnance judiciaire</li>
+          <li>En cas d'infractions graves commises via la plateforme (fraude, blanchiment d'argent, activités illégales, violations des droits d'autrui, etc.)</li>
+          <li>Pour protéger nos droits, notre propriété, notre sécurité ou celle d'autres utilisateurs</li>
+          <li>Pour nous conformer aux obligations légales en vigueur en République d'Haïti</li>
+          <li>Dans le cadre d'enquêtes officielles menées par les forces de l'ordre</li>
+        </ul>
+        <ion-note color="medium">
+          <strong>Note :</strong> Toute divulgation sera effectuée dans le strict respect des lois sur la protection des données et uniquement dans la mesure nécessaire aux fins mentionnées ci-dessus.
+        </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 8 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>8. Résiliation</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h3>8.1 Par Vous</h3>
+        <p>Vous pouvez supprimer votre compte à tout moment via les paramètres de l'Application.</p>
+
+        <h3>8.2 Par Nous</h3>
+        <p>Nous nous réservons le droit de suspendre ou de résilier votre compte à tout moment, sans préavis, en cas de :</p>
+        <ul>
+          <li>Violation de ces Conditions</li>
+          <li>Comportement frauduleux ou illégal</li>
+          <li>Risque pour la sécurité ou l'intégrité de l'Application</li>
+          <li>Inactivité prolongée</li>
+        </ul>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section 9 -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>9. Loi Applicable et Juridiction</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h3>9.1 Loi Applicable</h3>
+        <p>Ces Conditions sont régies par les lois de la République d'Haïti.</p>
+
+        <h3>9.2 Résolution des Litiges</h3>
+        <p>Tout litige découlant de ces Conditions sera soumis à la juridiction exclusive des tribunaux de Port-au-Prince, Haïti.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Section Contact -->
+    <ion-card color="light">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="mail-outline"></ion-icon>
+          10. Contact
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Pour toute question concernant ces Conditions :</p>
+        <ion-list lines="none">
+          <ion-item color="light">
+            <ion-icon name="mail" slot="start" color="primary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Email</p>
+              <h2>support&#64;yao.com</h2>
+            </ion-label>
+          </ion-item>
+          <ion-item color="light">
+            <ion-icon name="location" slot="start" color="primary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Adresse</p>
+              <h2>Port-au-Prince, Haïti</h2>
+            </ion-label>
+          </ion-item>
+          <ion-item color="light">
+            <ion-icon name="call" slot="start" color="primary"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <p>Téléphone</p>
+              <h2>+(509) 0000-0001</h2>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Consent Section -->
+    <ion-card color="dark">
+      <ion-card-header>
+        <ion-card-title style="color: white;">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          Déclaration de Consentement
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none" color="dark">
+          <ion-item color="dark">
+            <ion-checkbox slot="start" [(ngModel)]="consent1"></ion-checkbox>
+            <ion-label class="ion-text-wrap" style="color: white;">
+              J'ai lu et compris les présentes Conditions Générales d'Utilisation
+            </ion-label>
+          </ion-item>
+
+          <ion-item color="dark">
+            <ion-checkbox slot="start" [(ngModel)]="consent2"></ion-checkbox>
+            <ion-label class="ion-text-wrap" style="color: white;">
+              J'accepte d'être lié par ces Conditions
+            </ion-label>
+          </ion-item>
+
+          <ion-item color="dark">
+            <ion-checkbox slot="start" [(ngModel)]="consent3"></ion-checkbox>
+            <ion-label class="ion-text-wrap" style="color: white;">
+              Je reconnais que Yao! n'est pas responsable des transactions entre utilisateurs
+            </ion-label>
+          </ion-item>
+
+          <ion-item color="dark">
+            <ion-checkbox slot="start" [(ngModel)]="consent4"></ion-checkbox>
+            <ion-label class="ion-text-wrap" style="color: white;">
+              Je comprends les limitations de responsabilité énoncées ci-dessus
+            </ion-label>
+          </ion-item>
+        </ion-list>
+
+        <ion-button
+          expand="block"
+          color="light"
+          [disabled]="!allConsentsChecked()"
+          (click)="acceptTerms()"
+          class="ion-margin-top">
+          <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+          Accepter et Continuer
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Footer -->
+    <div class="terms-footer">
+      <p><strong>En créant un compte ou en utilisant l'Application Yao!, vous reconnaissez avoir lu, compris et accepté l'intégralité de ces Conditions Générales d'Utilisation.</strong></p>
+      <p class="ion-text-center ion-margin-top">Document généré le {{ currentDate }}</p>
+    </div>
+
+  </div>
+</ion-content>

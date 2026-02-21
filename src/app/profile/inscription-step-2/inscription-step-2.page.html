@@ -1,0 +1,65 @@
+  <ion-header class="ion-no-border">
+    <ion-toolbar color="dark">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/inscription-step-1"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Etape III</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+    <form>
+      <ion-list>
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" type="date" value="" name="DateExpirationLicence">
+            <div slot="label">Date Expiration Licence <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border itemform">
+          <ion-input labelPlacement="floating" value="" name="DateExpirationAssurance">
+            <div slot="label">Date Expiration Assurance<ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="NINU" type="text">
+            <div slot="label">NINU <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="marque" type="tel">
+            <div slot="label">Date Exp. NINU<ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="noPlaque" type="text">
+            <div slot="label">No Plaque <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+
+        <ion-item class="ion-no-border">
+          <ion-label position="floating">No Police Assurance</ion-label>
+          <ion-input type="text" name="PoliceAssurance" required></ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border">
+          <ion-label position="floating">Personne Responsable</ion-label>
+          <ion-input type="tel" name="PersonneResponsable"></ion-input>
+        </ion-item>
+
+
+      </ion-list>
+      <ion-button expand="full" [routerLink]="['/inscription-step-3']" color="dark" shape="round"
+        type="submit">Suivant</ion-button>
+        <div>
+          <p class="padding">
+        En cliquant, j'accepte les termes et conditions de Yalo!
+        </p>
+        </div>
+    </form>
+  </ion-content>

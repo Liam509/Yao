@@ -1,0 +1,127 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar color="light">
+    <ion-title></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-wrapper">
+    <div class="login-container">
+
+      <!-- Logo et titre -->
+      <div class="logo-section">
+        <div class="logo-circle">
+          <ion-icon name="person-circle" color="dark"></ion-icon>
+        </div>
+        <h1 class="welcome-title">Bienvenue sur Yao</h1>
+        <p class="welcome-subtitle">Connectez-vous à votre compte</p>
+      </div>
+
+      <!-- Formulaire -->
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+
+        <!-- Champ Email -->
+        <div class="input-group">
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-input
+              type="email"
+              formControlName="email"
+              placeholder="Votre adresse email"
+              class="log-input"
+              aria-label="Adresse email"
+              autocomplete="email"
+              inputmode="email"
+              [clearInput]="true">
+            </ion-input>
+          </ion-item>
+          <div class="error-container" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <ion-text color="danger" class="error-text">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span *ngIf="loginForm.get('email')?.errors?.['required']">L'email est requis</span>
+              <span *ngIf="loginForm.get('email')?.errors?.['email']">Email invalide</span>
+            </ion-text>
+          </div>
+        </div>
+
+        <!-- Champ Mot de passe -->
+        <div class="input-group">
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Votre mot de passe"
+              class="log-input"
+              aria-label="Mot de passe"
+              autocomplete="current-password">
+            </ion-input>
+            <ion-icon
+              slot="end"
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              (click)="togglePasswordVisibility()"
+              (keyup.enter)="togglePasswordVisibility()"
+              class="toggle-password"
+              [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              role="button"
+              tabindex="0">
+            </ion-icon>
+          </ion-item>
+          <div class="error-container" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <ion-text color="danger" class="error-text">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span *ngIf="loginForm.get('password')?.errors?.['required']">Le mot de passe est requis</span>
+              <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Minimum 6 caractères</span>
+            </ion-text>
+          </div>
+        </div>
+
+        <!-- Mot de passe oublié -->
+        <div class="forgot-section">
+          <ion-button
+            fill="clear"
+            size="small"
+            (click)="goToForgotPassword()"
+            [disabled]="isLoading">
+            Mot de passe oublié ?
+          </ion-button>
+        </div>
+
+        <!-- Bouton de connexion -->
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+          class="login-btn"
+          size="large">
+          <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+          <ng-container *ngIf="!isLoading">
+            <ion-icon name="log-in-outline" slot="start"></ion-icon>
+            Se connecter
+          </ng-container>
+        </ion-button>
+
+      </form>
+
+      <!-- Séparateur -->
+      <div class="divider">
+        <span>OU</span>
+      </div>
+
+      <!-- Lien d'inscription -->
+      <div class="register-section">
+        <p>Vous n'avez pas de compte ?</p>
+        <ion-button
+          fill="outline"
+          expand="block"
+          (click)="goToRegister()"
+          size="large"
+          [disabled]="isLoading">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          Créer un compte
+        </ion-button>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

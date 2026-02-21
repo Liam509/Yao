@@ -1,0 +1,10 @@
+[
+  { "RaisonCanceId": 1, "Description": "Client non disponible", "Code": "0001" },
+  { "RaisonCanceId": 2, "Description": "Adresse incorrecte ou incomplète", "Code": "0002" },
+  { "RaisonCanceId": 3, "Description": "⁠Produits non acceptés par la plateforme", "Code": "0003" },
+  { "RaisonCanceId": 4, "Description": "⁠Dimensions/ poids du colis", "Code": "0004" },
+  { "RaisonCanceId": 5, "Description": "⁠Restrictions de sécurité/ accès", "Code": "0005" },
+  { "RaisonCanceId": 6, "Description": "Annulation du conducteur", "Code": "0006" },
+  { "RaisonCanceId": 7, "Description": "⁠⁠Erreur d’application", "Code": "0007" },
+  { "RaisonCanceId": 8, "Description": "Non respect le prix fixé", "Code": "0008" }
+]

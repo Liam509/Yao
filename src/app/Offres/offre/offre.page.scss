@@ -1,0 +1,49 @@
+ion-tab-bar {
+  --background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+}
+
+ion-tab-button {
+  --color: #8c8c8c;
+  --color-selected: #000000;
+  position: relative;
+
+  ion-icon {
+    font-size: 24px;
+  }
+
+  ion-label {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+
+
+::ng-deep ion-tab-button.tab-selected {
+  color: #000000 !important;
+
+  ion-icon {
+    color: #000000 !important;
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+  }
+
+  ion-label {
+    color: #000000 !important;
+    font-weight: 600;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background-color: #000000;
+    border-radius: 3px 3px 0 0;
+    z-index: 10;
+  }
+}
+

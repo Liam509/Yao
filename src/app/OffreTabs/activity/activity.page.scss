@@ -1,0 +1,159 @@
+
+.header-title {
+  font-size: 1.3em;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.delivery-content {
+  --background: #f8f9fa;
+  padding-top: 15px;
+}
+
+.deliveries-container {
+  padding: 10px 15px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 80px;
+    color: #ccc;
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: #999;
+    font-size: 16px;
+  }
+}
+
+.delivery-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &:active {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.delivery-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.delivery-status {
+  flex-shrink: 0;
+}
+
+.status-icon {
+  font-size: 28px;
+
+  &.completed {
+    color: #013020;
+  }
+
+  &.pending {
+    color: #f59e0b;
+  }
+
+  &.cancelled {
+    color: #ef4444;
+  }
+}
+
+.delivery-info {
+  flex: 1;
+
+  h3.delivery-address {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2937;
+    //white-space: nowrap;
+    overflow: hidden;
+    overflow-x: auto;
+    text-overflow: ellipsis;
+  }
+
+  p.delivery-date {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+}
+
+.delivery-arrow {
+  color: #d1d5db;
+  flex-shrink: 0;
+}
+
+.delivery-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  padding: 12px;
+  background: #efeeee;
+  border-radius: 8px;
+}
+
+.route-start,
+.route-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  color: #6b7280;
+
+  ion-icon.locate {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: #e90505;
+  }
+  ion-icon.pin {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: #189105;
+  }
+}
+
+.route-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #e90505, #02a823);
+  margin: 0 8px;
+}
+
+.delivery-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.delivery-id {
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+ion-button {
+  --color: #111112;
+  font-weight: 600;
+  font-size: 13px;
+}

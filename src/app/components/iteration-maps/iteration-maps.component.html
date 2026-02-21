@@ -1,0 +1,81 @@
+<div class="map-wrapper">
+  <div class="search-container" *ngIf="showSearch && clickable">
+    <div class="search-bar-cute">
+      <ion-icon name="search" class="search-icon"></ion-icon>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (input)="onSearchAddress()"
+        placeholder="Chercher un endroit..."
+        class="cute-input"
+      />
+      <ion-icon
+        *ngIf="searchQuery"
+        name="close-circle"
+        class="clear-icon"
+        (click)="searchQuery = ''; searchResults = []">
+      </ion-icon>
+    </div>
+
+    <!-- Résultats de recherche avec animation -->
+    <div class="search-results-cute" *ngIf="searchResults.length > 0">
+      <div
+        *ngFor="let result of searchResults; let i = index"
+        class="result-item"
+        (click)="selectSearchResult(result)"
+        [style.animation-delay]="(i * 0.05) + 's'">
+        <div class="result-icon">
+          <ion-icon name="location"></ion-icon>
+        </div>
+        <div class="result-content">
+          <p class="result-name">{{ result.display_name?.split(',')[0] }}</p>
+          <p class="result-address">{{ result.display_name }}</p>
+        </div>
+        <ion-icon name="chevron-forward" class="result-arrow"></ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- La carte avec border radius -->
+  <div class="map-container">
+    <div id="mapContainer" #mapContainer></div>
+
+    <!-- Overlay avec instructions -->
+    <div class="map-instruction" *ngIf="clickable && !selectedPosition">
+      <div class="instruction-bubble">
+        <ion-icon name="hand-left"></ion-icon>
+        <span>Touchez la carte pour choisir un endroit</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card de position avec design moderne -->
+  <div class="position-card-cute" *ngIf="clickable && selectedPosition">
+    <div class="position-header">
+      <div class="position-icon-wrapper">
+        <ion-icon name="location" class="position-icon"></ion-icon>
+      </div>
+      <div class="position-info">
+        <h3>📍Position sélectionnée</h3>
+        <p class="coordinates">{{ selectedPosition.lat.toFixed(4) }}, {{ selectedPosition.lng.toFixed(4) }}</p>
+      </div>
+    </div>
+
+    <div class="position-address" *ngIf="selectedPosition.address">
+      <ion-icon name="map-outline"></ion-icon>
+      <span>{{ selectedPosition.address }}</span>
+    </div>
+
+    <button class="confirm-button-cute" (click)="confirmPosition()">
+      <ion-icon name="checkmark-circle"></ion-icon>
+      <span>Confirmer cet endroit</span>
+      <div class="button-shine"></div>
+    </button>
+  </div>
+
+  <!-- Bouton GPS avec animation -->
+  <button class="gps-button-cute" *ngIf="clickable" (click)="useCurrentLocation()">
+    <div class="gps-pulse"></div>
+    <ion-icon name="navigate"></ion-icon>
+  </button>
+</div>

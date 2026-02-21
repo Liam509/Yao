@@ -1,0 +1,150 @@
+<!-- inscription.page.html -->
+
+<ion-header class="ion-no-border custom-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Créer un compte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="false" class="signup-content">
+  <div class="form-container">
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+
+      <!-- Type Compte -->
+      <div class="form-group">
+        <div class="bootstrap-label">
+          <ion-icon name="layers" class="label-icon"></ion-icon>
+          Type Compte <span class="required-star">*</span>
+        </div>
+        <ion-select formControlName="TypeCompteId" interface="popover" placeholder="Sélectionnez un type"
+          class="bootstrap-input" (ionChange)="GetCompteInfoId($event.detail.value)">
+          <ion-select-option *ngFor="let item of comptes" [value]="item.TypeCompteId">
+            {{ item.Description }}
+          </ion-select-option>
+        </ion-select>
+      </div>
+
+      <!-- Nom/Entreprise -->
+      <div class="form-group" *ngIf="isCompteIndividuel == 1">
+        <div class="bootstrap-label">
+          <ion-icon name="business" class="label-icon"></ion-icon>
+          Nom Entreprise
+        </div>
+        <ion-input formControlName="Nom" placeholder="Nom de l'entreprise" class="bootstrap-input">
+        </ion-input>
+      </div>
+
+      <div class="form-group" *ngIf="isCompteIndividuel != 1">
+        <div class="bootstrap-label">
+          <ion-icon name="person" class="label-icon"></ion-icon>
+          Nom
+        </div>
+        <ion-input formControlName="Nom" placeholder="Saisir ton Nom" class="bootstrap-input">
+        </ion-input>
+      </div>
+
+      <!-- Prénom -->
+      <div class="form-group" *ngIf="isCompteIndividuel != 1">
+        <div class="bootstrap-label">
+          <ion-icon name="person-outline" class="label-icon"></ion-icon>
+          Prénom
+        </div>
+        <ion-input formControlName="Prenom" placeholder="Votre Prénom" class="bootstrap-input">
+        </ion-input>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <div class="bootstrap-label">
+          <ion-icon name="mail" class="label-icon"></ion-icon>
+          Email
+        </div>
+        <ion-input formControlName="Email" inputmode="email" placeholder="yalo@gmail.com" class="bootstrap-input">
+        </ion-input>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="form-group">
+        <div class="bootstrap-label">
+          <ion-icon name="call" class="label-icon"></ion-icon>
+          Téléphone
+        </div>
+        <ion-input formControlName="Telephone" inputmode="tel" placeholder="+(509)3345-7878" class="bootstrap-input">
+        </ion-input>
+      </div>
+
+      <!-- Mot de Passe -->
+      <div class="form-group">
+        <div class="bootstrap-label">
+          <ion-icon name="lock-closed" class="label-icon"></ion-icon>
+          Mot de Passe
+        </div>
+        <ion-input
+          formControlName="Password"
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Veuillez saisir votre mot de passe"
+          class="bootstrap-input">
+          <ion-icon
+            slot="end"
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            (click)="togglePasswordVisibility()"
+            style="cursor: pointer;">
+          </ion-icon>
+        </ion-input>
+      </div>
+
+      <!-- Confirmer Mot de Passe -->
+      <div class="form-group">
+        <div class="bootstrap-label">
+          <ion-icon name="lock-closed-outline" class="label-icon"></ion-icon>
+          Confirmez votre Mot de Passe <span class="required-star">*</span>
+        </div>
+        <ion-input
+          formControlName="PasswordConfirmed"
+          [type]="showPasswordConfirm ? 'text' : 'password'"
+          placeholder="Veuillez confirmer votre mot de passe"
+          class="bootstrap-input">
+          <ion-icon
+            slot="end"
+            [name]="showPasswordConfirm ? 'eye-off-outline' : 'eye-outline'"
+            (click)="togglePasswordConfirmVisibility()"
+            style="cursor: pointer;">
+          </ion-icon>
+        </ion-input>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="button-container">
+        <ion-button color="dark" expand="full" shape="round" type="submit" class="submit-btn"
+          [disabled]="formGroup.invalid || !termesAccepted" *ngIf="isCompteIndividuel == 0">
+          S'inscrire
+        </ion-button>
+        <ion-button color="dark" expand="full" shape="round" type="submit" class="submit-btn"
+          [disabled]="formGroup.invalid || !termesAccepted" *ngIf="isCompteIndividuel != 0">
+          Suivant
+        </ion-button>
+      </div>
+
+      <!-- Terms and Conditions -->
+      <div class="terms-container">
+        <p class="terms-text">
+          <ion-checkbox
+            (ionChange)="clickEventHandler($event)"
+            [checked]="termesAccepted"
+            color="dark">
+          </ion-checkbox>
+          En cliquant, j'accepte les <strong>termes et conditions</strong> de Yao!
+        </p>
+        <ion-router-link routerLink="/terms-and-conditions">
+          <ion-text color="primary">Lire les termes et conditions</ion-text>
+        </ion-router-link>
+      </div>
+
+    </form>
+  </div>
+</ion-content>

@@ -1,0 +1,21 @@
+[
+  {
+    "TypeCompteId" :1,
+    "Code":"PAS",
+    "Description":"Passager",
+    "Statut":true
+  },
+   {
+    "TypeCompteId" :2,
+    "Code":"CHI",
+    "Description":"Chauffeur Independant",
+    "Statut":true
+
+  },
+   {
+    "TypeCompteId" :3,
+    "Code":"ENT",
+    "Description":"Entreprise",
+    "Statut":false
+  }
+]

@@ -1,0 +1,29 @@
+<!-- tabs.page.html -->
+<ion-tabs>
+  <router-outlet></router-outlet>
+
+  <ion-tab-bar slot="bottom" color="light" class="ion-no-border" >
+
+    <ion-tab-button tab="offreHome" href="/offreHome">
+      <ion-icon name="pricetag-outline"></ion-icon>
+      <ion-label>Offre</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="service" href="/service">
+      <ion-icon name="time-outline"></ion-icon>
+      <ion-label>En cours</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="activity" href="/activity">
+      <ion-icon name="cube-outline"></ion-icon>
+      <ion-label>Livraison</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="settings" href="/settings">
+      <ion-label>Profil</ion-label>
+      <ion-icon name="person-outline"></ion-icon>
+    </ion-tab-button>
+  </ion-tab-bar>
+
+</ion-tabs>
+

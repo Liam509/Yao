@@ -1,0 +1,155 @@
+## Capacitor Plugins
+
+- 🟩 [@capacitor-community/sqlite@7.0.0](https://github.com/capacitor-community/sqlite.git) - (Latest 7.0.1)
+- 🟩 [@capacitor/app@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/background-runner@2.1.0](https://github.com/ionic-team/capacitor-background-runner.git)
+- 🟩 [@capacitor/camera@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/clipboard@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/device@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/dialog@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/file-viewer@1.0.0](https://github.com/ionic-team/capacitor-file-viewer.git) - (Latest 1.0.4)
+- 🟩 [@capacitor/filesystem@7.0.1](https://github.com/ionic-team/capacitor-filesystem.git) - (Latest 7.1.4)
+- 🟩 [@capacitor/geolocation@7.1.2](https://github.com/ionic-team/capacitor-geolocation.git) - (Latest 7.1.5)
+- 🟩 [@capacitor/haptics@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/keyboard@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/local-notifications@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/network@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/preferences@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/push-notifications@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/screen-orientation@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/share@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/splash-screen@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/status-bar@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+- 🟩 [@capacitor/toast@7.0.1](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.2)
+## Cordova Plugins
+
+## Dependencies
+
+- 🟩 [@angular-devkit/build-angular@19.2.12](https://github.com/angular/angular-cli.git) - (Latest 19.2.15)
+- 🟧 [@angular-eslint/builder@19.4.0](https://github.com/angular-eslint/angular-eslint.git) - (Latest 20.2.0) - Is behind 1 major version.
+- 🟧 [@angular-eslint/eslint-plugin@19.4.0](https://github.com/angular-eslint/angular-eslint.git) - (Latest 20.2.0) - Is behind 1 major version.
+- 🟧 [@angular-eslint/eslint-plugin-template@19.4.0](https://github.com/angular-eslint/angular-eslint.git) - (Latest 20.2.0) - Is behind 1 major version.
+- 🟧 [@angular-eslint/schematics@19.4.0](https://github.com/angular-eslint/angular-eslint.git) - (Latest 20.2.0) - Is behind 1 major version.
+- 🟧 [@angular-eslint/template-parser@19.4.0](https://github.com/angular-eslint/angular-eslint.git) - (Latest 20.2.0) - Is behind 1 major version.
+- 🟩 [@angular/animations@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/cli@19.2.12](https://github.com/angular/angular-cli.git) - (Latest 19.2.15)
+- 🟩 [@angular/common@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/compiler@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/compiler-cli@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/core@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/forms@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/language-service@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/platform-browser@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/platform-browser-dynamic@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@angular/router@19.2.11](https://github.com/angular/angular.git) - (Latest 19.2.14)
+- 🟩 [@capacitor/android@7.2.0](https://github.com/ionic-team/capacitor.git) - (Latest 7.4.3)
+- 🟧 [@capacitor/assets@3.0.5](https://github.com/ionic-team/capacitor-assets.git) - May be unmaintained (1.4 years since last release)
+- 🟩 [@capacitor/cli@7.2.0](https://github.com/ionic-team/capacitor.git) - (Latest 7.4.3)
+- 🟩 [@capacitor/core@7.2.0](https://github.com/ionic-team/capacitor.git) - (Latest 7.4.3)
+- 🟩 [@capacitor/ios@7.2.0](https://github.com/ionic-team/capacitor.git) - (Latest 7.4.3)
+- 🟩 [@capacitor/motion@7.0.0](https://github.com/ionic-team/capacitor-plugins.git) - (Latest 7.0.1)
+- 🟩 [@ionic/angular@8.5.7](https://github.com/ionic-team/ionic-framework.git) - (Latest 8.7.3)
+- 🟩 [@ionic/angular-toolkit@12.2.0](https://github.com/ionic-team/angular-toolkit.git) - (Latest 12.3.0)
+- 🟩 [@types/jasmine@5.1.8](https://github.com/DefinitelyTyped/DefinitelyTyped.git) - (Latest 5.1.9)
+- 🟩 [@typescript-eslint/eslint-plugin@8.32.1](https://github.com/typescript-eslint/typescript-eslint.git) - (Latest 8.41.0)
+- 🟩 [@typescript-eslint/parser@8.32.1](https://github.com/typescript-eslint/typescript-eslint.git) - (Latest 8.41.0)
+- 🟩 [bcryptjs@3.0.2](https://github.com/dcodeIO/bcrypt.js.git)
+- 🟩 [eslint@9.27.0](https://github.com/eslint/eslint.git) - (Latest 9.34.0)
+- 🟩 [eslint-plugin-import@2.31.0](https://github.com/import-js/eslint-plugin-import.git) - (Latest 2.32.0)
+- 🟧 [eslint-plugin-jsdoc@48.11.0](https://github.com/gajus/eslint-plugin-jsdoc.git) - (Latest 54.1.1) - Is behind 6 major versions.
+- 🟥 [eslint-plugin-prefer-arrow@1.2.2](https://github.com/TristonJ/eslint-plugin-prefer-arrow.git) - (Latest 1.2.3) - Unmaintained (4.6 years since last release)
+- 🟧 [ionicons@7.4.0](https://github.com/ionic-team/ionicons.git) - (Latest 8.0.13) - Is behind 1 major version.
+- 🟩 [jasmine-core@5.1.2](https://github.com/jasmine/jasmine.git) - (Latest 5.9.0)
+- 🟧 [jasmine-spec-reporter@5.0.2](https://github.com/bcaudan/jasmine-spec-reporter.git) - (Latest 7.0.0) - Is behind 2 major versions.
+- 🟧 [karma@6.4.4](https://github.com/karma-runner/karma.git) - May be unmaintained (1.1 years since last release)
+- 🟥 [karma-chrome-launcher@3.2.0](https://github.com/karma-runner/karma-chrome-launcher.git) - Unmaintained (2.4 years since last release)
+- 🟥 [karma-coverage@2.2.1](https://github.com/karma-runner/karma-coverage.git) - Unmaintained (2.2 years since last release)
+- 🟥 [karma-jasmine@5.1.0](https://github.com/karma-runner/karma-jasmine.git) - Unmaintained (3.2 years since last release)
+- 🟥 [karma-jasmine-html-reporter@2.1.0](https://github.com/dfederm/karma-jasmine-html-reporter.git) - Unmaintained (2.2 years since last release)
+- 🟧 [moment@2.30.1](https://github.com/moment/moment.git) - Migrate the deprecated moment.js to date-fns
+- 🟧 [ngx-mask@19.0.7](git@github.com:JsDaddy/ngx-mask.git) - (Latest 20.0.3) - Is behind 1 major version.
+- 🟩 [rxjs@7.8.2](https://github.com/reactivex/rxjs.git)
+- 🟩 [tslib@2.8.1](https://github.com/Microsoft/tslib.git)
+- 🟩 [typescript@5.6.3](https://github.com/microsoft/TypeScript.git) - (Latest 5.9.2)
+- 🟩 [zone.js@0.15.0](https://github.com/angular/angular.git) - (Latest 0.15.1)
+### Maintenance Score
+51 out of 68 dependencies were up to date without issues.
+
+
+
+## Nonstandard naming
+The following files and folders do not follow the standard naming convention:
+
+- \app\Endpoint\Endpoint.ts
+- \app\Home\home\home-routing.module.ts
+- \app\Home\home\home.module.ts
+- \app\Home\home\home.page.html
+- \app\Home\home\home.page.scss
+- \app\Home\home\home.page.spec.ts
+- \app\Home\home\home.page.ts
+- \app\librarySer\devise-service.service.spec.ts
+- \app\librarySer\devise-service.service.ts
+- \app\Login\login\login-routing.module.ts
+- \app\Login\login\login.module.ts
+- \app\Login\login\login.page.html
+- \app\Login\login\login.page.scss
+- \app\Login\login\login.page.spec.ts
+- \app\Login\login\login.page.ts
+- \app\Models\DivisionAdministratif\Arrondissement.ts
+- \app\Models\DivisionAdministratif\Commune.ts
+- \app\Models\DivisionAdministratif\Departement.ts
+- \app\Models\DivisionAdministratif\Localite.ts
+- \app\Models\DivisionAdministratif\TypeCompte.ts
+- \app\Models\Publication.ts
+- \app\Models\TypePermis.ts
+- \app\Models\TypePublication.ts
+- \app\Models\User.ts
+- \app\Offres\offre\offre-routing.module.ts
+- \app\Offres\offre\offre.module.ts
+- \app\Offres\offre\offre.page.html
+- \app\Offres\offre\offre.page.scss
+- \app\Offres\offre\offre.page.spec.ts
+- \app\Offres\offre\offre.page.ts
+- \app\OffreTabs\activity\activity-routing.module.ts
+- \app\OffreTabs\activity\activity.module.ts
+- \app\OffreTabs\activity\activity.page.html
+- \app\OffreTabs\activity\activity.page.scss
+- \app\OffreTabs\activity\activity.page.spec.ts
+- \app\OffreTabs\activity\activity.page.ts
+- \app\OffreTabs\offre-home\offre-home-routing.module.ts
+- \app\OffreTabs\offre-home\offre-home.module.ts
+- \app\OffreTabs\offre-home\offre-home.page.html
+- \app\OffreTabs\offre-home\offre-home.page.scss
+- \app\OffreTabs\offre-home\offre-home.page.spec.ts
+- \app\OffreTabs\offre-home\offre-home.page.ts
+- \app\OffreTabs\service\service-routing.module.ts
+- \app\OffreTabs\service\service.module.ts
+- \app\OffreTabs\service\service.page.html
+- \app\OffreTabs\service\service.page.scss
+- \app\OffreTabs\service\service.page.spec.ts
+- \app\OffreTabs\service\service.page.ts
+- \app\OffreTabs\settings\settings-routing.module.ts
+- \app\OffreTabs\settings\settings.module.ts
+- \app\OffreTabs\settings\settings.page.html
+- \app\OffreTabs\settings\settings.page.scss
+- \app\OffreTabs\settings\settings.page.spec.ts
+- \app\OffreTabs\settings\settings.page.ts
+- \app\Services\espace-geographique.service.spec.ts
+- \app\Services\espace-geographique.service.ts
+- \app\Services\inscription.service.spec.ts
+- \app\Services\inscription.service.ts
+- \app\Services\publicationservice.service.spec.ts
+- \app\Services\publicationservice.service.ts
+- \app\Services\type-compte.service.spec.ts
+- \app\Services\type-compte.service.ts
+- \assets\Arrondissement.json
+- \assets\Circuit.json
+- \assets\Commune.json
+- \assets\Departement.json
+- \assets\Localite.json
+- \assets\Publication.json
+- \assets\TypeCompte.json
+- \assets\TypePermis.json
+- \assets\TypePublication.json
+- \assets\TypeVehicule.json
+- \assets\User.json

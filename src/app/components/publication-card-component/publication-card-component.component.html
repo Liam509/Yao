@@ -1,0 +1,54 @@
+<ion-card class="publication-card" *ngFor="let item of publications">
+  <ion-card-content>
+    <!-- Header: Prix et Bouton -->
+    <div class="pub-header">
+      <div class="pub-price">{{ item.Frais | currency:' HTG ':'symbol' }}</div>
+
+      <ion-button *ngIf="source===0" size="small" color="dark" expand="block" class="accept-btn" (click)="OpenAccepterOffreModal(item.PublicationId)">
+        Accepter
+      </ion-button>
+      <ion-button *ngIf="source===1" size="small" color="danger" expand="block" class="reffuser-btn" (click)="ReffuserLivraisonModal(item.PublicationId)">
+        <ion-text color="light">Refuser</ion-text>
+      </ion-button>
+
+    </div>
+
+    <!-- Description -->
+    <div class="pub-subtitle">{{ item.Description }}</div>
+
+    <!-- Date de publication -->
+    <div class="pub-meta">
+      <ion-icon name="calendar-outline"></ion-icon>
+        <span>Post&eacute; le {{ item.DatePoster | date:'d MMM yy' : 'fr' }}</span>
+    </div>
+
+    <!-- Adresse de départ -->
+    <div class="pub-location">
+      <ion-icon name="location-sharp" color="danger"></ion-icon>
+      <div class="location-info">
+        <span class="location-label">De:  <span class="location-text">{{ item.AdresseDepart }}</span></span>
+      </div>
+    </div>
+
+    <!-- Adresse d'arrivée -->
+    <div class="pub-location">
+      <ion-icon name="location-sharp" color="success"></ion-icon>
+      <div class="location-info">
+        <span class="location-label">À:  <span class="location-text">{{ item.AdresseArrivee }}</span></span>
+
+      </div>
+    </div>
+
+    <!-- Footer: Date d'arrivée et Rating -->
+    <div class="pub-footer">
+      <div class="arrival-date">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>Date arriv&eacute;e {{ item.DateArriver | date:'d MMM yy' : 'fr' }}</span>
+      </div>
+      <div class="rating">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <span>4.5</span>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>

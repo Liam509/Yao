@@ -1,0 +1,12 @@
+[
+  { "DepartementId": 1, "Description": "OUEST", "Code": "01" },
+  { "DepartementId": 2, "Description": "SUD-EST", "Code": "02" },
+  { "DepartementId": 3, "Description": "NORD", "Code": "03" },
+  { "DepartementId": 4, "Description": "NORD-EST", "Code": "04" },
+  { "DepartementId": 5, "Description": "ARTIBONITE", "Code": "05" },
+  { "DepartementId": 6, "Description": "CENTRE", "Code": "06" },
+  { "DepartementId": 7, "Description": "SUD", "Code": "07" },
+  { "DepartementId": 8, "Description": "GRANDE ANSE", "Code": "08" },
+  { "DepartementId": 9, "Description": "NORD-OUEST", "Code": "09" },
+  { "DepartementId": 10, "Description": "NIPPES", "Code": "10" }
+]

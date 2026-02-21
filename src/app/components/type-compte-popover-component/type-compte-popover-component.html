@@ -1,0 +1,27 @@
+<ion-list>
+  <ion-list-header>
+    <ion-label>Choisir type de compte</ion-label>
+  </ion-list-header>
+
+  <ion-item>
+    <ion-select
+      [(ngModel)]="typeCompte"
+      placeholder="Sélectionner"
+      interface="popover">
+      <ion-select-option
+        *ngFor="let type of typeComptes"
+        [value]="type.Code">
+        {{ type.Description }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-button slot="start" color="danger" fill="clear" (click)="dismiss()">
+      Annuler
+    </ion-button>
+    <ion-button size="small" color="dark" slot="end" (click)="save()">
+      Confirmer
+    </ion-button>
+  </ion-item>
+</ion-list>

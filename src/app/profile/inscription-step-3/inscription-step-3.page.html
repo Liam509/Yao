@@ -1,0 +1,65 @@
+  <ion-header class="ion-no-border">
+    <ion-toolbar color="dark">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/inscription-step-2"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Etape IV</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+    <form>
+      <ion-list>
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="Profession">
+            <div slot="label">Profession <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border itemform">
+          <ion-input labelPlacement="floating" value="" name="Type Licence">
+            <div slot="label">Type Licence <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="TypeVehicule" type="text">
+            <div slot="label">Type Vehicule <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="marque" type="tel">
+            <div slot="label">Marque <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border">
+          <ion-input labelPlacement="floating" value="" name="noPlaque" type="text">
+            <div slot="label">No Plaque <ion-text color="danger"></ion-text></div>
+          </ion-input>
+        </ion-item>
+
+
+        <ion-item class="ion-no-border">
+          <ion-label position="floating">No Police Assurance</ion-label>
+          <ion-input type="text" name="PoliceAssurance" required></ion-input>
+        </ion-item>
+
+        <ion-item class="ion-no-border">
+          <ion-label position="floating">Personne Responsable</ion-label>
+          <ion-input type="tel" name="PersonneResponsable"></ion-input>
+        </ion-item>
+
+
+      </ion-list>
+      <ion-button expand="full" color="dark" shape="round"
+        type="submit">Sauvegarde</ion-button>
+        <div>
+          <p class="padding">
+         En cliquant, j'accepte les termes et conditions de Yalo!
+        </p>
+        </div>
+    </form>
+  </ion-content>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Yao</string>
+    <string name="title_activity_main">Yao</string>
+    <string name="package_name">com.yao.ht</string>
+    <string name="custom_url_scheme">com.yao.ht</string>
+</resources>

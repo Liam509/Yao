@@ -1,0 +1,12 @@
+[
+  {
+    "TypePublicationId": 1,
+    "Code": "OFF",
+    "Description": "Offres"
+  },
+  {
+    "TypePublicationId": 2,
+    "Code": "DEM",
+    "Description": "Demandes"
+  }
+]

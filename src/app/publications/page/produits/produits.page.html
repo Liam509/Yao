@@ -1,0 +1,410 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Yao</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleSearch()" [color]="showSearch ? 'light' : ''" aria-label="recherche">
+        <ion-icon name="search-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="showListView()" [color]="activeView === 'list' ? 'light' : ''" aria-label="liste">
+        <ion-icon name="list-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="showStatsView()" [color]="activeView === 'stats' ? 'light' : ''" aria-label="statistique">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Barre de recherche -->
+  <ion-toolbar *ngIf="showSearch" color="light">
+    <ion-searchbar [(ngModel)]="searchTerm" (ionInput)="filterTable()" (ionClear)="clearSearch()"
+      placeholder="Rechercher par description, adresse, code..." animated show-clear-button="focus" class="searchbar"
+      search-icon="search-circle">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-fab slot="fixed" vertical="top" horizontal="end">
+    <ion-fab-button color="dark" aria-label="actions rapides" size="small">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="bottom">
+      <ion-fab-button color="success" (click)="toggleForm()" aria-label="form" size="small">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="dark" (click)="importLivraison()" size="small">
+        <ion-icon name="cloud-upload-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+
+  <!-- ==================== VUE FORMULAIRE ==================== -->
+  <div *ngIf="showForm" class="modern-container animate-fade-in">
+    <div class="modern-card form-card">
+      <div class="card-header-modern">
+        <h5 class="mb-0 d-flex align-items-center">
+          <i class="bi bi-plus-circle-fill me-2"></i>
+          Nouvelle Publication
+        </h5>
+      </div>
+      <div class="card-content">
+        <form #publicationeForm="ngForm" (ngSubmit)="addPublication(publicationeForm)">
+          <div class="row g-3">
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-card-text text-primary me-1"></i>
+                Description <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" name="Description" placeholder="Description de la publication"
+                ngModel required>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-upc text-primary me-1"></i>
+                Code
+              </label>
+              <input type="text" class="form-control" name="Code" placeholder="Code de référence" ngModel>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-geo-alt text-success me-1"></i>
+                Adresse de départ <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" name="AdresseDepart" placeholder="Point de départ" ngModel
+                required>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-geo-fill text-danger me-1"></i>
+                Adresse d'arrivée <span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control" name="AdresseArrivee" placeholder="Destination" ngModel required>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-cash-stack text-success me-1"></i>
+                Frais (HTG)
+              </label>
+              <input type="number" class="form-control" name="Frais" placeholder="0.00" ngModel step="0.01">
+            </div>
+             <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-car text-success me-1"></i>
+                Moyen de Transport
+              </label>
+              <select name="MoyenTransport" ngModel class="form-control">
+                <option value="moto" selected="selected">Moto</option>
+                <option value="voiture">Voiture</option>
+                <option value="camion">Camion</option>
+                <option value="bicyclette">Bicyclette</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-alarm text-success me-1"></i>
+                Date Embarquement
+              </label>
+              <input type="date" class="form-control" name="DateEmbarquement" ngModel>
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <label class="form-label">
+                <i class="bi bi-alarm text-success me-1"></i>
+                Date Livraison
+              </label>
+              <input type="date" class="form-control" name="DateLivraison" ngModel>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex gap-2">
+            <ion-button size="small" color="dark" type="submit" [disabled]="!publicationeForm.valid" expand="block"
+              class="flex-grow-1">
+              <ion-icon name="checkmark-circle" slot="start"></ion-icon>
+              Enregistrer
+            </ion-button>
+            <ion-button color="light" type="button" (click)="showForm = false" expand="block" class="flex-grow-1">
+              <ion-icon name="close-circle" slot="start"></ion-icon>
+              Fermer
+            </ion-button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VUE STATISTIQUES ==================== -->
+  <div *ngIf="activeView === 'stats'" class="modern-container animate-fade-in">
+
+    <!-- En-tête -->
+    <div class="stats-header-modern">
+      <h2 class="stats-title">Tableau de bord</h2>
+      <p class="stats-subtitle">Vue d'ensemble des publications</p>
+    </div>
+
+    <!-- Cartes statistiques -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="modern-card stat-card-modern">
+          <div class="stat-content">
+            <div class="stat-icon-modern primary-gradient">
+              <i class="bi bi-box-seam"></i>
+            </div>
+            <h3 class="stat-number">{{ publicationDatas.length }}</h3>
+            <p class="stat-label">Publications totales</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="modern-card stat-card-modern">
+          <div class="stat-content">
+            <div class="stat-icon-modern success-gradient">
+              <i class="bi bi-cash-stack"></i>
+            </div>
+            <h3 class="stat-number">{{ getTotalFrais() }}</h3>
+            <p class="stat-label">Total des frais (HTG)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="modern-card stat-card-modern">
+          <div class="stat-content">
+            <div class="stat-icon-modern info-gradient">
+              <i class="bi bi-calculator"></i>
+            </div>
+            <h3 class="stat-number">{{ getAverageFrais() }}</h3>
+            <p class="stat-label">Frais moyens (HTG)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="modern-card stat-card-modern">
+          <div class="stat-content">
+            <div class="stat-icon-modern warning-gradient">
+              <i class="bi bi-check-circle"></i>
+            </div>
+            <h3 class="stat-number">{{ getCompteCount() }}</h3>
+            <p class="stat-label">Publications actives</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analyse -->
+    <div class="modern-card mb-3">
+      <div class="card-header-modern">
+        <h5 class="mb-0">
+          <i class="bi bi-graph-up text-primary me-2"></i>
+          Analyse des données
+        </h5>
+      </div>
+      <div class="card-content">
+        <div class="alert-modern">
+          <i class="bi bi-info-circle-fill me-3"></i>
+          <div>
+            <strong>Statistiques en temps réel</strong>
+            <p class="mb-0">Les données sont mises à jour automatiquement à chaque modification.</p>
+          </div>
+        </div>
+
+        <div class="row mt-3 g-2">
+          <div class="col-md-6">
+            <div class="stats-box-modern">
+              <i class="bi bi-files text-primary"></i>
+              <div>
+                <p>Publications filtrées</p>
+                <h5>{{ filteredData.length }}</h5>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="stats-box-modern">
+              <i class="bi bi-check2-square text-success"></i>
+              <div>
+                <p>Sélectionnées</p>
+                <h5>{{ getSelectedCount() }}</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeView === 'list'" class="modern-container animate-fade-in">
+
+    <!-- En-tête -->
+    <div class="modern-card header-card-modern mb-3">
+      <div class="card-content">
+        <div class="header-content-modern">
+          <div>
+            <h5 class="header-title-modern">
+              <i class="bi bi-list-ul text-dark me-2"></i>
+              Publications
+              <span class="badge-modern">{{ filteredData.length }}</span>
+            </h5>
+            <small class="text-muted">
+              Page {{ currentPage }} sur {{ totalPages }}
+            </small>
+          </div>
+          <span class="selected-info" *ngIf="getSelectedCount() > 0">
+            {{ getSelectedCount() }} sélectionné(s)
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sélection globale -->
+    <div class="modern-card select-all-card-modern mb-3" *ngIf="paginatedData.length > 0">
+      <div class="card-content">
+        <div class="select-all-content col-sm-4">
+          <input type="checkbox" id="selectAll" class="checkbox-modern" [checked]="isAllSelected()"
+            [indeterminate]="isSomeSelected()" (change)="toggleSelectAll($event)">
+          <label class="select-all-label" for="selectAll">
+            Sélectionner tout
+          </label>
+
+          <ion-button color="success" size="small" (click)="validateAll()" [disabled]="checked==false">
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+          </ion-button>
+          <ion-button color="danger" size="small" (click)="deleteSelected()" [disabled]="checked ==false">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liste des publications -->
+    <div class="publication-list-modern">
+      <div *ngFor="let item of paginatedData; let i = index" class="modern-card publication-card-modern mb-3">
+        <div class="card-content">
+          <div class="publication-layout">
+            <!-- Checkbox -->
+            <input type="checkbox" [id]="'check-' + i" class="checkbox-modern" [(ngModel)]="item.selected">
+
+            <!-- Contenu principal -->
+            <div class="publication-details">
+              <div class="publication-header-row">
+                <div class="publication-title-section">
+                  <h6 class="publication-name">{{ item.Description }}</h6>
+                  <div class="publication-badges">
+                    <span class="status-badge success" *ngIf="item.Statut">
+                      <i class="bi bi-check-circle-fill"></i> VALIDÉE
+                    </span>
+                    <span class="status-badge info" *ngIf="!item.Statut">
+                      <i class="bi bi-hash"></i>
+                      {{ item.Code || 'N/A' }} <i class="bi bi-clock"></i> EN ATTENTE
+                    </span>
+                  </div>
+                </div>
+                <ion-badge *ngIf="item.Frais" color="dark" slot="end"> {{ item.Frais | number:'1.2-2' }} HTG
+                </ion-badge>
+              </div>
+
+              <!-- Routes -->
+              <div class="permissions-section">
+                <div class="route-badges">
+                  <div class="route-point">
+                    <i class="bi bi-circle-fill text-success"></i>
+                    <div class="route-content">
+                      <h3>{{ item.AdresseDepart || 'Non spécifié' }}</h3>
+                      <p>{{ item.DateEmbarquement || 'Non spécifié' }}</p>
+                    </div>
+                  </div>
+                  <div class="route-point">
+                    <i class="bi bi-geo-alt-fill text-danger"></i>
+                    <div class="route-content">
+                      <h3>{{ item.AdresseArrivee || 'Non spécifié' }}</h3>
+                      <p>{{ item.DateLivraison || 'Non spécifié' }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="action-buttons-modern" color ="dark">
+                
+                <span class="action-label-modern">Moyen de Transport: {{item.MoyenTransport || 'Non spécifié'}}</span>
+               <!--  <button class="action-icon-btn" (click)="viewDetails(item)" aria-label="Voir">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="action-icon-btn" (click)="editItem(item, i)" aria-label="Modifier">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="action-icon-btn danger" (click)="deleteItem(i)" aria-label="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </button> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- État vide -->
+      <div *ngIf="paginatedData.length === 0 && publicationDatas.length === 0" class="modern-card empty-state-modern">
+        <div class="card-content text-center">
+          <i class="bi bi-inbox empty-icon-modern"></i>
+          <h5 class="empty-title">Aucune publication</h5>
+          <p class="empty-text">Commencez par importer ou ajouter des publications</p>
+          <div class="empty-actions">
+            <ion-button color="dark" (click)="importLivraison()" size="small">
+              <ion-icon name="cloud-upload" slot="start"></ion-icon>
+              Importer
+            </ion-button>
+            <ion-button fill="outline" color="dark" (click)="toggleForm()" size="small" aria-label="formulaire">
+              <ion-icon name="add-circle" slot="start"></ion-icon>
+              Ajouter
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aucun résultat -->
+      <div *ngIf="paginatedData.length === 0 && publicationDatas.length > 0" class="modern-card empty-state-modern">
+        <div class="card-content text-center">
+          <i class="bi bi-search empty-icon-modern"></i>
+          <p>Aucun résultat pour "<strong>{{ searchTerm }}</strong>"</p>
+          <small class="text-muted">Essayez une autre recherche</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="modern-card pagination-card-modern mt-3" *ngIf="totalPages > 1">
+      <div class="card-content">
+        <div class="pagination-modern">
+          <button class="pagination-btn" [disabled]="currentPage === 1" (click)="previousPage()"
+            aria-label="pagination">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <div class="page-numbers-modern">
+            <button *ngFor="let page of getPageNumbers()" class="page-number-btn" [class.active]="page === currentPage"
+              [disabled]="page === -1" (click)="page !== -1 && goToPage(page)">
+              {{ page === -1 ? '...' : page }}
+            </button>
+          </div>
+
+          <button class="pagination-btn" [disabled]="currentPage === totalPages" (click)="nextPage()"
+            aria-label="pagination next">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="pagination-info-modern">
+          Affichage de {{ (currentPage - 1) * itemsPerPage + 1 }} à
+          {{ Math.min(currentPage * itemsPerPage, filteredData.length) }} sur
+          {{ filteredData.length }} publication(s)
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

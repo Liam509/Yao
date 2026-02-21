@@ -1,0 +1,58 @@
+<ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="toolbar-bg">
+    <ion-buttons slot="start">
+      <ion-back-button default-href="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Historique des Livraisons</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="delivery-content">
+  <app-filter-search
+    (keyup)="searchPublication($event)"
+    [(value)]="rechercheTexte"
+    placeholder="Trouvez une livraison?">
+  </app-filter-search>
+
+  <div class="deliveries-container">
+    <div *ngIf="publications.length === 0" class="empty-state">
+      <ion-icon name="package-outline"></ion-icon>
+      <p>Aucune livraison trouvée</p>
+    </div>
+
+    <div *ngFor="let item of publications" class="delivery-card">
+      <div class="delivery-header">
+        <div class="delivery-status">
+          <ion-icon name="checkmark-circle" class="status-icon completed"></ion-icon>
+        </div>
+        <div class="delivery-info">
+          <h3 class="delivery-address">{{ item.AdresseDepart }}</h3>
+          <p class="delivery-date">{{ item.DatePoster | date: 'dd MMM yyyy' }}</p>
+        </div>
+        <div class="delivery-arrow">
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
+      </div>
+
+      <div class="delivery-route">
+        <div class="route-start" title="{{ item?.AdresseDepart }}">
+          <ion-icon class="locate" name="locate"></ion-icon>
+          <span>Départ</span>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-end" title="{{ item?.AdresseArrivee }}">
+          <ion-icon class="pin" name="pin"></ion-icon>
+          <span >Destination</span>
+        </div>
+      </div>
+
+      <div class="delivery-footer">
+        <span class="delivery-id">{{ item.Frais | currency:' HTG ':'symbol' }}</span>
+        <ion-button fill="solid" color="dark" size="small">
+          Détails
+          <ion-icon name="arrow-forward" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar color="dark" class="ion-no-border">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()"><ion-icon name="chevron-back"></ion-icon></ion-button>
+    </ion-buttons>
+    <ion-title slot="end" (click)="cancel()">Détails</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [class.ion-padding]="showDetails">
+  <div class="content-wrapper">
+    <div id="map" [ngClass]="{'map-expanded': !showDetails, 'map-normal': showDetails}"
+      *ngIf="publication?.Latitude && publication?.Longitude && publication?.Latitude!=0 && publication?.Longitude!=0">
+      <app-iteration-maps [destination]="[publication?.Latitude??0,publication?.Longitude??0]"></app-iteration-maps>
+    </div>
+    <ion-text
+      *ngIf="!publication?.Latitude || !publication?.Longitude || publication?.Latitude==0 || publication?.Longitude==0">
+      <p>Coordonnées non disponibles pour cette publication, la carte ne peut pas être affichée.</p>
+    </ion-text>
+
+    <!-- Bouton pour afficher/masquer les détails -->
+    <ion-button expand="block" size="small" (click)="toggleDetails()" class="toggle-button">
+      <ion-icon [name]="showDetails ? 'chevron-up' : 'chevron-down'" slot="start"></ion-icon>
+      {{ showDetails ? 'Masquer les détails' : 'Voir plus de détails' }}
+    </ion-button>
+
+    <!-- Détails (cachés par défaut) -->
+    <div *ngIf="showDetails" class="details-container">
+        <div>
+          <span>Publi&eacute; le {{ publication?.DatePoster | date:'d MMM yyyy' : 'fr' }}</span>
+          <p>{{ publication?.Description }}</p>
+        </div>
+
+       <div>
+        <p>{{ publication?.Frais | currency:'HTG':'symbol' }}</p>
+
+       </div>
+        <div>
+          <h2 style="font-weight: bold;">
+            <ion-icon name="arrow-down-outline" slot="start" color="danger"></ion-icon> Départ
+          </h2>
+          <p>{{ publication?.AdresseDepart }}</p>
+        </div>
+        <div>
+          <h2 style="font-weight: bold;">
+            <ion-icon name="arrow-up-outline" slot="start" color="danger"></ion-icon> Arrivée
+          </h2>
+          <p>{{ publication?.AdresseArrivee }}</p>
+        </div>
+
+        <div>
+          <ion-label>
+            <h2>Date d'arrivée</h2>
+            <p>{{ publication?.DateArriver | date:'d MM yyyy' : 'fr' }}</p>
+          </ion-label>
+        </div>
+
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="ion-no-border">
+    <div class="swipe-button-container">
+      <ion-button size="small" class="offre-accepter" (click)="accepterOffre(publication?.PublicationId??0)">
+        Accepter l'offre
+      </ion-button>
+      <ion-button size="small" class="offre-rejeter" (click)="rejeterOffre(publication?.PublicationId??0)">
+        Rejeter l'offre
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

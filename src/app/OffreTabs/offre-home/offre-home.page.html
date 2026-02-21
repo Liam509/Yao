@@ -1,0 +1,31 @@
+<ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="toolbar-bg" color="light">
+
+    <app-filter-search *ngIf="segmentValue === 'demande'" (keyup)="searchDemande($event)" [(value)]="rechercheTexte"
+      placeholder="Où livrez-vous?">
+    </app-filter-search>
+
+    <app-filter-search *ngIf="segmentValue === 'offre'" (keyup)="searchOffre($event)" [(value)]="rechercheTexte"
+      placeholder="Où allez-vous?">
+    </app-filter-search>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <app-menu-button (filterChange)="setActive($event)"></app-menu-button>
+  <app-publication-card-component [publications]="publications" [source]="source"></app-publication-card-component>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll
+    threshold="200px"
+    (ionInfinite)="onIonInfinite($event)"
+    [disabled]="displayedPublications.length >= allPublications.length">
+    <ion-infinite-scroll-content
+      loadingSpinner="lines-sharp-small"
+      loadingText="">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>

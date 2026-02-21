@@ -1,0 +1,27 @@
+<ion-header class="ion-no-border" [translucent]="true">
+  <ion-toolbar class="toolbar-bg" color="light">
+    <app-filter-search
+      *ngIf="segmentValue === 'demande' || segmentValue === 'offre'"
+      (keyup)="searchPublication($event)"
+      [(value)]="rechercheTexte"
+      [placeholder]="placeholder">
+    </app-filter-search>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-spinner *ngIf="isLoading"></ion-spinner>
+
+  <ng-container *ngIf="!isLoading">
+    <app-menu-button (filterChange)="setActive($event)"></app-menu-button>
+
+    <app-publication-card-component
+      *ngIf="publicationsBackup.length > 0"
+      [publications]="publicationsBackup" [source]="source">
+    </app-publication-card-component>
+
+    <ion-text class="ion-text-center" *ngIf="publicationsBackup.length === 0">
+      <p>Vous n'avez aucune livraison</p>
+    </ion-text>
+  </ng-container>
+</ion-content>

@@ -1,0 +1,12 @@
+<div class="filters-container">
+  <div class="filters">
+    <button
+      *ngFor="let filter of filters; let i = index"
+      class="filter-btn"
+      [ngClass]="activeButton === i ? 'filter-active' : 'filter-inactive'"
+      (click)="setActive(i)">
+
+      <span class="filter-label">{{ filter.label }}</span>
+    </button>
+  </div>
+</div>

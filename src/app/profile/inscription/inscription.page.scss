@@ -1,0 +1,159 @@
+.custom-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #060606 0%, #050505 100%);
+    --color: #ffffff;
+    --min-height: 56px;
+
+    ion-title {
+      font-size: 1.1em;
+      font-weight: 600;
+    }
+
+    ion-button {
+      --color: #ffffff;
+    }
+  }
+}
+
+.signup-content {
+  --background: #f8f9fa;
+}
+
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.bootstrap-label {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #212529;
+
+  .label-icon {
+    font-size: 15px;
+    color: #0d0d0d;
+    margin-right: 5px;
+  }
+
+}
+
+// ============= BOOTSTRAP INPUT =============
+.bootstrap-input {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --background: #ffffff;
+  --color: #090909;
+  --placeholder-color: #6c757d;
+  --placeholder-opacity: 1;
+  border: 1px solid #484747;
+  border-radius: 2px;
+  font-size: 14px;
+  min-height: 42px;
+  width: 100%;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &.ion-focused,
+  &:focus-within {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(9, 9, 9, 0.25);
+  }
+
+  &::part(container) {
+    border: none;
+  }
+
+  &::part(icon) {
+    color: #495057;
+  }
+}
+
+ion-input.bootstrap-input {
+  --background: #ffffff !important;
+
+  input {
+    background: #ffffff !important;
+    color: #495057 !important;
+  }
+}
+
+ion-select.bootstrap-input {
+  --background: #ffffff !important;
+}
+
+.bootstrap-input.ng-invalid.ng-touched {
+  border-color: #dc3545;
+
+  &.ion-focused,
+  &:focus-within {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+  }
+}
+
+.bootstrap-input.ng-valid.ng-touched {
+ // border-color: #198754;
+
+  &.ion-focused,
+  &:focus-within {
+    //border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+  }
+}
+
+.button-container {
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.submit-btn {
+  --background: #000000;
+  --color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  height: 46px;
+  margin: 0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    --background: #333333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    --background: #1a1a1a;
+  }
+
+  &:disabled {
+    --background: #cccccc;
+    opacity: 0.6;
+  }
+}
+
+// ============= TERMS =============
+.terms-container {
+  text-align: center;
+  padding: 16px 10px;
+  margin-top: 8px;
+}
+
+.terms-text {
+  font-size: 11px;
+  color: #666666;
+  margin: 0;
+  line-height: 1.5;
+
+  strong {
+    color: #333333;
+    font-weight: 600;
+  }
+}
